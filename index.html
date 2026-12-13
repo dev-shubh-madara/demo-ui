@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- =========================================================
+       SEO + SHARING
+       Replace https://your-site.vercel.app with your real URL
+       (also in sitemap.xml and robots.txt).
+       ========================================================= -->
+  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: projects, skills and contact.">
+  <meta name="author" content="Your Name">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://your-site.vercel.app/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Your Name">
+  <meta property="og:title" content="Your Name | Portfolio">
+  <meta property="og:description" content="Projects, skills and contact.">
+  <meta property="og:url" content="https://your-site.vercel.app/">
+  <meta property="og:image" content="https://your-site.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your Name, portfolio">
+  <meta property="profile:first_name" content="Your">
+  <meta property="profile:last_name" content="Name">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your Name | Portfolio">
+  <meta name="twitter:description" content="Projects, skills and contact.">
+  <meta name="twitter:image" content="https://your-site.vercel.app/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Fonts: Archivo (display), Instrument Sans (body), JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+
+  <!-- Structured data (JSON-LD Person). Data only, never executed. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "url": "https://your-site.vercel.app/",
+    "jobTitle": "Developer",
+    "description": "Portfolio of Your Name.",
+    "email": "mailto:you@example.com",
+    "sameAs": [
+      "https://github.com/your-github-username",
+      "https://www.linkedin.com/in/your-linkedin"
+    ]
+  }
+  </script>
+
+  <!-- main.js first: it renders all content immediately.
+       Motion libraries load after it and are optional (site works without them). -->
+  <script src="main.js?v=3" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= LOADER (cursors orbit the square) ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader-core"></span>
+    <p class="loader-sub">booting portfolio</p>
+  </div>
+
+  <!-- ================= BACKGROUND (WebGL + CSS fallback) ================= -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-fallback">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="stars"></span>
+    </div>
+    <canvas id="scene" class="scene"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
+  </div>
+  <!-- Cursor swarm + the boxes they draw while building the page -->
+  <div class="build-layer" id="build-layer" aria-hidden="true"></div>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+  <canvas class="swarm" id="swarm" aria-hidden="true"></canvas>
+  <div class="build-hint" id="build-hint" aria-hidden="true">Scroll to build<span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-progress" aria-hidden="true"><span id="nav-progress-bar"></span></div>
+    <div class="container nav-inner">
+      <a class="brand" href="#hero" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true" data-bind="brand.mark">YN</span>
+        <span class="brand-word" data-bind="brand.word">Yourname</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#workflow">How I work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#github">GitHub</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a class="nav-cta" href="#contact">Hire me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= 1. HERO =================
+         Text here is duplicated from CONTENT.hero in main.js so the hero
+         paints instantly (fast LCP) and works without JavaScript. -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="hero-status" data-hero-reveal>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-bind="hero.status">Open to new work</span>
+        </p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span class="line-inner" data-bind="person.firstName">Your</span></span>
+          <span class="line"><span class="line-inner accent-text" data-bind="person.lastName">Name</span></span>
+        </h1>
+        <p class="hero-alias" data-hero-reveal>aka <strong data-bind="person.alias">your-handle</strong></p>
+        <p class="hero-role" id="hero-role" data-hero-reveal>Student | Developer | Builder</p>
+        <p class="hero-rotator" data-hero-reveal>
+          <span class="sr-only">I build websites, apps, APIs and side projects.</span>
+          <span aria-hidden="true"><span class="rot-prefix" data-bind="hero.rotator.prefix">I build</span> <span class="rot-word" id="rot-word">websites</span><span class="rot-caret"></span></span>
+        </p>
+        <div class="hero-ctas" data-hero-reveal>
+          <a class="btn btn-primary" href="#projects">
+            <span data-bind="hero.ctaPrimary">View Projects</span>
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <span data-bind="hero.ctaSecondary">Get in touch</span>
+          </a>
+        </div>
+      </div>
+      <div class="container hero-meta" data-hero-reveal>
+        <p data-bind="hero.metaLeft">Your college or company · Your city</p>
+        <a class="scroll-cue" href="#about"><span>Scroll</span><span class="scroll-cue-line" aria-hidden="true"></span></a>
+        <p data-bind="hero.metaRight">Your main skills go here</p>
+      </div>
+    </section>
+
+    <!-- Tech marquee (decorative; filled from CONTENT.marquee) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-row"><div class="marquee-track" id="marquee-a"></div></div>
+      <div class="marquee-row marquee-row-alt"><div class="marquee-track" id="marquee-b"></div></div>
+    </div>
+
+    <!-- ================= 2. ABOUT ================= -->
+    <section id="about" class="section" aria-labelledby="about-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-num">01</span><span data-bind="about.eyebrow">About</span></p>
+          <h2 id="about-title" class="section-title" data-bind="about.title" data-split>About me</h2>
+        </header>
+        <div id="about-root" class="about"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SKILLS ================= -->
+    <section id="skills" class="section" aria-labelledby="skills-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-num">02</span><span data-bind="skills.eyebrow">Skills</span></p>
+          <h2 id="skills-title" class="section-title" data-bind="skills.title" data-split>Skills</h2>
+          <p class="section-lead" data-bind="skills.lead"></p>
+        </header>
+        <div id="skills-root"></div>
+      </div>
+    </section>
+
+    <!-- ================= 4. VIBE CODING WORKFLOW ================= -->
+    <section id="workflow" class="section" aria-labelledby="workflow-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-num">03</span><span data-bind="workflow.eyebrow">Vibe coding</span></p>
+          <h2 id="workflow-title" class="section-title" data-bind="workflow.title" data-split>Workflow</h2>
+          <p class="section-lead" data-bind="workflow.lead"></p>
+        </header>
+        <div id="workflow-root"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. PROJECTS (pinned showcase) ================= -->
+    <section id="projects" class="section section-projects" aria-labelledby="projects-title" tabindex="-1">
+      <div class="projects-pin" id="projects-pin">
+        <div class="container">
+          <header class="section-head section-head-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-num">04</span><span data-bind="projects.eyebrow">Projects</span></p>
+              <h2 id="projects-title" class="section-title" data-bind="projects.title" data-split>Projects</h2>
+            </div>
+            <div class="projects-counter" id="projects-counter" aria-hidden="true">
+              <span class="projects-counter-now">01</span>
+              <span class="projects-counter-bar"><span id="projects-counter-fill"></span></span>
+              <span class="projects-counter-total">04</span>
+            </div>
+          </header>
+        </div>
+        <div class="projects-viewport">
+          <ol class="projects-track" id="projects-track" aria-label="Featured projects"></ol>
+        </div>
+      </div>
+      <div class="container">
+        <h3 class="sub-title" data-bind="projects.moreTitle">More builds</h3>
+        <ul class="more-grid" id="more-grid"></ul>
+      </div>
+    </section>
+
+    <!-- ================= 6. GITHUB (live data) ================= -->
+    <section id="github" class="section" aria-labelledby="github-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-num">05</span><span data-bind="github.eyebrow">GitHub</span></p>
+          <h2 id="github-title" class="section-title" data-bind="github.title" data-split>GitHub</h2>
+          <p class="section-lead" data-bind="github.lead"></p>
+        </header>
+        <div id="github-root"></div>
+      </div>
+    </section>
+
+    <!-- ================= 7. JOURNEY ================= -->
+    <section id="journey" class="section" aria-labelledby="journey-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-num">06</span><span data-bind="journey.eyebrow">Journey</span></p>
+          <h2 id="journey-title" class="section-title" data-bind="journey.title" data-split>Journey</h2>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ================= 8. CONTACT ================= -->
+    <section id="contact" class="section section-contact" aria-labelledby="contact-title" tabindex="-1">
+      <div class="container">
+        <div id="contact-root" class="contact"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 9. FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner" id="footer-root"></div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">
+      This portfolio renders its sections with JavaScript. Quick links:
+      <a href="https://github.com/your-github-username">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/your-linkedin">LinkedIn</a>
+    </div>
+  </noscript>
+</body>
+</html>
